@@ -2477,67 +2477,37 @@ html.lbopen {
   }
 }
 
-/* payment method chooser */
-.donate-box .pm {
-  border: 0;
+/* accepted payment methods */
+.donate-box .pm-accepted {
   margin: 22px 0 6px;
-  padding: 0;
-  min-width: 0;
 }
-.pm-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+.pm-title {
+  margin: 0 0 10px;
+  font:
+    700 1rem "Bricolage Grotesque",
+    Arial,
+    sans-serif;
+  color: var(--head);
 }
-.pm-opt {
-  position: relative;
+.pm-row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 84px;
-  padding: 10px 6px;
-  border-radius: 16px;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 2px var(--line);
-  cursor: pointer;
-  transition: box-shadow 0.2s;
-}
-.pm-opt:hover {
-  box-shadow: inset 0 0 0 2px var(--sun);
-}
-.pm-opt.sel,
-.pm-opt:has(input:checked) {
-  box-shadow: inset 0 0 0 3px var(--sun);
-}
-.pm-opt:has(input:focus-visible) {
-  outline: 3px solid var(--sun);
-  outline-offset: 3px;
-}
-.pm-opt input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .pm-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 30px;
-  min-width: 62px;
-  padding: 0 10px;
+  height: 38px;
+  min-width: 70px;
+  padding: 0 12px;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
 .pm-logo i {
   font:
-    italic 800 1.02rem "Bricolage Grotesque",
+    italic 800 1.05rem "Bricolage Grotesque",
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
@@ -2550,35 +2520,17 @@ html.lbopen {
 }
 .pm-logo .visa {
   color: #1a1f71;
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   letter-spacing: 0.01em;
 }
-.pm-name {
-  font:
-    700 0.82rem "Bricolage Grotesque",
-    Arial,
-    sans-serif;
-  color: var(--head);
-}
-.pm-opt.sel .pm-name::after {
-  content: " \2713";
-  color: var(--sun);
-}
 .pm-note {
-  min-height: 1.5em;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.45;
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
-@media (max-width: 400px) {
-  .pm-logo {
-    min-width: 0;
-    padding: 0 6px;
-  }
-  .pm-name {
-    font-size: 0.76rem;
-  }
+.pm-note b {
+  color: var(--head);
 }
 </style>
     <style>
@@ -4836,48 +4788,30 @@ html.lbopen {
                     <option>Clean water and shelter</option>
                     <option>Royal Eastgate School</option>
                   </select>
-                  <fieldset class="pm">
-                    <legend>Pay with</legend>
-                    <div class="pm-grid">
-                      <label class="pm-opt"
-                        ><input
-                          type="radio"
-                          name="method"
-                          value="paypal"
-                          checked
-                          aria-label="Pay with PayPal"
-                        /><span class="pm-logo" aria-hidden="true"
-                          ><i class="pp1">Pay</i><i class="pp2">Pal</i></span
-                        ><span class="pm-name">PayPal</span></label
-                      >
-                      <label class="pm-opt"
-                        ><input
-                          type="radio"
-                          name="method"
-                          value="visa"
-                          aria-label="Pay with Visa card"
-                        /><span class="pm-logo" aria-hidden="true"><i class="visa">VISA</i></span
-                        ><span class="pm-name">Visa</span></label
-                      >
-                      <label class="pm-opt"
-                        ><input
-                          type="radio"
-                          name="method"
-                          value="mastercard"
-                          aria-label="Pay with Mastercard"
-                        /><span class="pm-logo" aria-hidden="true"
-                          ><svg width="38" height="24" viewBox="0 0 38 24">
-                            <circle cx="13" cy="12" r="10" fill="#eb001b" />
-                            <circle cx="25" cy="12" r="10" fill="#f79e1b" />
-                            <path
-                              d="M19 4.3a10 10 0 010 15.4 10 10 0 010-15.4z"
-                              fill="#ff5f00"
-                            /></svg></span
-                        ><span class="pm-name">Mastercard</span></label
-                      >
+                  <div class="pm-accepted">
+                    <p class="pm-title">Pay with</p>
+                    <div
+                      class="pm-row"
+                      role="img"
+                      aria-label="Accepted: PayPal, Visa and Mastercard"
+                    >
+                      <span class="pm-logo"><i class="pp1">Pay</i><i class="pp2">Pal</i></span>
+                      <span class="pm-logo"><i class="visa">VISA</i></span>
+                      <span class="pm-logo"
+                        ><svg width="38" height="24" viewBox="0 0 38 24">
+                          <circle cx="13" cy="12" r="10" fill="#eb001b" />
+                          <circle cx="25" cy="12" r="10" fill="#f79e1b" />
+                          <path
+                            d="M19 4.3a10 10 0 010 15.4 10 10 0 010-15.4z"
+                            fill="#ff5f00"
+                          /></svg
+                      ></span>
                     </div>
-                    <p class="pm-note" id="pm-note" aria-live="polite"></p>
-                  </fieldset>
+                    <p class="pm-note" id="pm-note">
+                      <b>No PayPal account needed.</b> Choose <b>Debit or Credit Card</b> below to
+                      pay with Visa or Mastercard.
+                    </p>
+                  </div>
                   <p class="donate-sum" id="donate-sum" aria-live="polite">
                     Choose or enter an amount to continue.
                   </p>
@@ -4928,7 +4862,10 @@ html.lbopen {
                         aria-hidden="true"
                       >
                         <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-                      ><span>Choose how to pay: PayPal, Visa or Mastercard (debit or credit).</span>
+                      ><span
+                        >Pay by debit or credit card (Visa, Mastercard), or with your PayPal
+                        account.</span
+                      >
                     </li>
                     <li>
                       <svg
@@ -5952,7 +5889,6 @@ window.DONATE_CONFIG = {
   var down = document.getElementById("donate-down");
   var retry = document.getElementById("donate-retry");
   var thanks = document.getElementById("donate-thanks");
-  var methods = form.querySelectorAll('input[name="method"]');
   var pmNote = document.getElementById("pm-note");
 
   /* ---------- amount helpers ---------- */
@@ -6066,33 +6002,16 @@ window.DONATE_CONFIG = {
     return sdk;
   }
 
-  /* ---------- payment method: PayPal, Visa or Mastercard ---------- */
+  /* ---------- PayPal and card buttons ---------- */
 
-  function method() {
-    for (var i = 0; i < methods.length; i++) if (methods[i].checked) return methods[i].value;
-    return "paypal";
-  }
+  var cardNote = pmNote.innerHTML; // the "no PayPal account needed" text from the page
 
-  var NOTES = {
-    paypal: "You will log in to PayPal to finish your gift.",
-    visa: "You will enter your card details in PayPal's secure card form. No PayPal login is needed where card checkout is available.",
-    mastercard:
-      "You will enter your card details in PayPal's secure card form. Visa and Mastercard use the same form.",
-  };
-
-  function markSelected() {
-    Array.prototype.forEach.call(methods, function (m) {
-      m.parentNode.classList.toggle("sel", m.checked);
-    });
-  }
-
-  function buttonOptions(source) {
+  function buttonOptions() {
     return {
-      fundingSource: source,
       style: {
         layout: "vertical",
         shape: "pill",
-        color: source === window.paypal.FUNDING.CARD ? "black" : "gold",
+        color: "gold",
         height: 48,
         tagline: false,
       },
@@ -6151,57 +6070,38 @@ window.DONATE_CONFIG = {
     };
   }
 
-  var current = null; // the button that is on screen
-  var ticket = 0; // lets a newer choice cancel an older, slower one
+  var current = null; // the buttons that are on screen
 
-  // Show the checkout button that matches the chosen method.
-  function showMethod() {
-    if (!window.paypal) return Promise.resolve();
-    var m = method();
-    var mine = ++ticket;
-    markSelected();
-    pmNote.textContent = NOTES[m];
+  // PayPal shows its PayPal button and, where available, a "Debit or Credit Card" button.
+  function showButtons() {
     wait.hidden = false;
-
     var old = current;
     current = null;
     var closed =
       old && old.close ? Promise.resolve(old.close()).catch(function () {}) : Promise.resolve();
 
     return closed.then(function () {
-      if (mine !== ticket) return;
       mount.innerHTML = "";
-      var source = m === "paypal" ? window.paypal.FUNDING.PAYPAL : window.paypal.FUNDING.CARD;
-      var btn = window.paypal.Buttons(buttonOptions(source));
 
-      if (!btn.isEligible()) {
-        if (m !== "paypal") {
-          // Card checkout is not offered for this donor's location: fall back to PayPal.
-          methods[0].checked = true;
-          showMethod();
-          pmNote.textContent =
-            "Card payment is not available for your location through this checkout. Please use PayPal, or give by M-Pesa or bank transfer.";
-          return;
-        }
-        throw new Error("not-eligible");
+      // Tell donors honestly if card checkout is not offered for their location.
+      var cardOk = window.paypal
+        .Buttons({ fundingSource: window.paypal.FUNDING.CARD })
+        .isEligible();
+      if (cardOk) {
+        pmNote.innerHTML = cardNote;
+      } else {
+        pmNote.textContent =
+          "Card payment is not available for your location through this checkout. Please use PayPal, or give by M-Pesa or bank transfer.";
       }
+
+      var btn = window.paypal.Buttons(buttonOptions());
+      if (!btn.isEligible()) throw new Error("not-eligible");
       return btn.render(mount).then(function () {
-        if (mine !== ticket) {
-          if (btn.close) btn.close();
-          return;
-        }
         current = btn;
         wait.hidden = true;
       });
     });
   }
-
-  Array.prototype.forEach.call(methods, function (m) {
-    m.addEventListener("change", function () {
-      clearError();
-      showMethod().catch(unavailable);
-    });
-  });
 
   function unavailable() {
     wait.hidden = true;
@@ -6214,7 +6114,7 @@ window.DONATE_CONFIG = {
     started = true;
     down.hidden = true;
     wait.hidden = false;
-    loadSdk().then(showMethod).catch(unavailable);
+    loadSdk().then(showButtons).catch(unavailable);
   }
 
   retry.addEventListener("click", function () {
@@ -6259,9 +6159,6 @@ window.DONATE_CONFIG = {
   document.getElementById("donate-again").addEventListener("click", function () {
     form.reset();
     presets[2].checked = true; // back to the default amount
-    markSelected();
-    pmNote.textContent = NOTES[method()];
-    if (window.paypal) showMethod().catch(unavailable); // button must match the reset method
     clearError();
     updateSummary();
     thanks.hidden = true;
@@ -6269,8 +6166,6 @@ window.DONATE_CONFIG = {
     box.scrollIntoView({ block: "start" });
   });
 
-  markSelected();
-  pmNote.textContent = NOTES[method()];
   updateSummary();
 })();
 </script>
